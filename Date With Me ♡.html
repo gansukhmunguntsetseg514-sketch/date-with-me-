@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date With Me ♡</title>
+<meta name="claude:search" content="Улаанбаатарын хосуудад болзооны газар олох, шүүх, хадгалах, сэтгэгдэл үлдээх, болзоо төлөвлөх вэб сайт. Пастел ягаан, романтик өнгө төрхтэй, хүртээмжийн тохиргоотой (фонт томруулах, өндөр контраст, хөдөлгөөн багасгах). Date planner, couples guide, restaurant finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Өнгө: пастел ягаан суурь + гүн ягаан (WCAG AA шалгасан) */
+:root{color-scheme:light dark;--fs:100%;
+--bg:light-dark(#fff4f8,#1d0e17);--card:light-dark(#ffffff,#2b1623);--soft:light-dark(#ffe1ec,#3a1d2f);
+--ink:light-dark(#3a1430,#ffe8f1);--mute:light-dark(#6b3d5c,#e6bfd2);--line:light-dark(#f0bcd1,#5a3049);
+--acc:light-dark(#a3245c,#ff9cc2);--on-acc:light-dark(#ffffff,#2a0b1c);--warn:light-dark(#8a4b00,#ffcf8a);--focus:light-dark(#1d4ed8,#9cc3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.hc{--bg:#fff;--card:#fff;--soft:#fff;--ink:#000;--mute:#000;--line:#000;--acc:#6a0030;--on-acc:#fff;--warn:#000;--focus:#0000ff;color-scheme:light}
+html{font-size:var(--fs);scroll-padding-top:80px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+button,input,select,textarea{font:inherit;font-size:max(1rem,16px)}
+.btn{min-height:44px;padding:.55em 1.1em;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:var(--on-acc);font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.unk{color:var(--warn);font-weight:700}
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Үндсэн агуулга руу шилжих</a>
+<style>
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--on-acc);padding:12px 16px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 18px;max-width:1180px;margin:0 auto}
+.logo{font-family:Lora,serif;font-weight:700;font-size:1.35rem;color:var(--acc);text-decoration:none;margin-right:auto}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav.main li{flex:none}
+nav.main a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+nav.main a[aria-current=page]{background:var(--soft);color:var(--acc)}
+.a11y{display:flex;gap:6px;flex-wrap:wrap;padding:6px 18px 10px;max-width:1180px;margin:0 auto;align-items:center}
+.a11y span{font-size:.9rem;color:var(--mute);margin-right:4px}
+.a11y button{min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer;padding:0 10px}
+.a11y button[aria-pressed=true]{border-color:var(--acc);background:var(--soft);color:var(--acc)}
+@media(max-width:760px){nav.main{order:3;width:100%}header.top{position:static}}
+</style>
+<header class="top">
+ <div class="bar">
+  <a class="logo" href="#home">Date With Me ♡</a>
+  <nav class="main" aria-label="Үндсэн цэс"><ul>
+   <li><a href="#home">Нүүр</a></li>
+   <li><a href="#places">Газрууд</a></li>
+   <li><a href="#planner">Төлөвлөгч</a></li>
+   <li><a href="#favorites">Дуртай <span id="favCount" aria-label="хадгалсан тоо"></span></a></li>
+   <li><a href="#guide">Заавар</a></li>
+   <li><a href="#survey">Судалгаа</a></li>
+   <li><a href="#about">Бидний тухай</a></li>
+  </ul></nav>
+ </div>
+ <div class="a11y" role="group" aria-label="Хүртээмжийн тохиргоо">
+  <span>Хүртээмж:</span>
+  <button id="fsDown" aria-label="Фонт жижигрүүлэх">A−</button>
+  <button id="fsReset" aria-label="Фонтын хэмжээг анхны болгох">A</button>
+  <button id="fsUp" aria-label="Фонт томруулах">A+</button>
+  <button id="hcBtn" aria-pressed="false">Өндөр контраст</button>
+  <button id="rmBtn" aria-pressed="false">Хөдөлгөөн багасгах</button>
+  <span id="authBox" style="margin-left:auto;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"></span>
+ </div>
+</header>
+
+<main id="main" tabindex="-1">
+<style>
+section.view{display:none;padding:28px 0 56px}section.view.on{display:block}
+.hero{background:var(--soft);border-radius:0 0 40px 40px;padding:40px 0 36px;margin-top:-28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5vw,3.3rem);color:var(--acc)}
+.hero p{font-size:1.1rem;max-width:58ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero svg{width:100%;height:auto;max-height:340px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:200px}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.stats b{display:block;font-size:2rem;color:var(--acc);font-family:Lora,serif}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-home" aria-labelledby="h-home">
+ <div class="hero"><div class="wrap">
+  <div>
+   <h1 id="h-home" tabindex="-1">Find Your Perfect Date ♡</h1>
+   <p>Улаанбаатарын кафе, ресторан, үйл ажиллагааг нэг дороос олж, төсвөө тооцоод, болзоогоо алхам алхмаар төлөвлөөрэй. Газар бүрийн мэдээлэл эх сурвалжтай, мэдэхгүй зүйлийг бид зохиохгүй.</p>
+   <div class="cta"><a class="btn" href="#places">Газар хайх</a><a class="btn ghost" href="#planner">Болзоо төлөвлөх</a></div>
+  </div>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Улаанбаатарын шөнийн тэнгэр дор хоёр зүрх, уул ба барилгууд">
+   <rect width="400" height="300" rx="28" fill="#ffc2d8"/><circle cx="320" cy="70" r="34" fill="#fff4f8"/>
+   <path d="M0 210 L70 150 L120 190 L190 120 L260 185 L330 140 L400 200 V300 H0Z" fill="#e88bb0"/>
+   <g fill="#a3245c"><rect x="60" y="200" width="34" height="100"/><rect x="104" y="175" width="26" height="125"/><rect x="250" y="160" width="40" height="140" rx="20"/><rect x="300" y="205" width="32" height="95"/><rect x="140" y="215" width="44" height="85"/></g>
+   <g fill="#fff4f8"><rect x="68" y="212" width="6" height="8"/><rect x="80" y="230" width="6" height="8"/><rect x="262" y="180" width="6" height="8"/><rect x="274" y="205" width="6" height="8"/><rect x="152" y="230" width="6" height="8"/></g>
+   <path d="M200 92c-12-22-44-12-36 12 6 16 36 32 36 32s30-16 36-32c8-24-24-34-36-12z" fill="#fff4f8"/>
+   <path d="M152 70c-6-11-22-6-18 6 3 8 18 16 18 16s15-8 18-16c4-12-12-17-18-6z" fill="#fff"/>
+  </svg>
+ </div></div>
+ <div class="wrap">
+  <div class="stats">
+   <div><b id="stPlaces">0</b>баталгаатай эх сурвалжтай газар</div>
+   <div><b>₮</b>төлөвлөгчид дүн автоматаар нэмэгдэнэ</div>
+   <div><b>AA</b>WCAG контраст, гараар бүрэн удирдана</div>
+  </div>
+  <h2>Танилцуулга видео</h2>
+  <div id="video"></div>
+ </div>
+</section>
+
+<style>
+.filters{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.filters label{display:block;font-weight:800;font-size:.92rem;margin-bottom:4px}
+.filters input,.filters select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.filters .chk{display:flex;gap:8px;align-items:center;font-weight:600}
+.filters .chk input{width:22px;min-height:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:16/9;display:grid;place-items:center;background:var(--soft)}
+.card .pic svg{width:64px;height:64px}
+.card .body{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.2rem;margin:0}
+.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.meta{font-size:.92rem;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.82rem;font-weight:800;background:var(--soft);color:var(--acc);padding:2px 10px;border-radius:999px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.fav[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+.empty{padding:24px;border:2px dashed var(--line);border-radius:20px;text-align:center}
+</style>
+<section class="view" id="v-places" aria-labelledby="h-places"><div class="wrap">
+ <h1 id="h-places" tabindex="-1">Explore Places</h1>
+ <form class="filters" id="filterForm" role="search" aria-label="Газар шүүх">
+  <div><label for="fQ">Хайлт</label><input id="fQ" type="search" placeholder="Нэр, онцлог…"></div>
+  <div><label for="fType">Төрөл</label><select id="fType"></select></div>
+  <div><label for="fDist">Дүүрэг</label><select id="fDist"></select></div>
+  <div><label for="fMood">Уур амьсгал</label><select id="fMood"><option value="">Бүгд</option><option>тайван</option><option>хөгжилтэй</option><option>романтик</option></select></div>
+  <div><label for="fTime">Цаг</label><select id="fTime"><option value="">Хамаагүй</option><option value="morning">Өглөө (10:00 өмнө)</option><option value="day">Өдөр</option><option value="evening">Орой (17–21)</option><option value="late">Шөнө (21:00 хойш)</option></select></div>
+  <div><label for="fMax">Хамгийн их үнэ (₮)</label><input id="fMax" type="number" min="0" step="1000" inputmode="numeric" placeholder="ж: 50000"></div>
+  <div><label for="fSort">Эрэмбэлэх</label><select id="fSort"><option value="">Анхдагч</option><option value="pa">Үнэ: багаас их</option><option value="pd">Үнэ: ихээс бага</option><option value="r">Үнэлгээ</option><option value="n">Шинээр нэмэгдсэн</option></select></div>
+  <div class="chk"><input id="fUnk" type="checkbox" checked><label for="fUnk" style="margin:0">Үнэ тодорхойгүйг харуулах</label></div>
+  <div class="row" style="padding:0"><button class="btn ghost" type="reset">Шүүлтүүр цэвэрлэх</button></div>
+ </form>
+ <p id="resCount" role="status" aria-live="polite"></p>
+ <ul class="grid" id="placeList"></ul>
+</div></section>
+
+<style>
+.detail{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.detail{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.big{aspect-ratio:16/8;border-radius:22px;background:var(--soft);display:grid;place-items:center;margin-bottom:12px;text-align:center}
+.big svg{width:96px;height:96px}
+dl.info{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 14px;margin:0}
+dl.info dt{font-weight:800}dl.info dd{margin:0}
+@media(max-width:480px){dl.info{grid-template-columns:1fr}dl.info dd{margin-bottom:6px}}
+.note{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:.95rem}
+fieldset{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.stars{display:flex;gap:6px;flex-wrap:wrap}
+.stars label{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.field{margin-bottom:12px}.field label{display:block;font-weight:800;margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.err{color:#b00020;font-weight:800;margin:4px 0 0}html.hc .err{color:#000;text-decoration:underline}
+:root[data-theme=dark] .err{color:#ff8a9a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not(.hc) .err{color:#ff8a9a}}
+[aria-invalid=true]{border-color:#b00020!important}
+.rev{border-top:2px solid var(--line);padding:10px 0}
+</style>
+<section class="view" id="v-place" aria-labelledby="h-place"><div class="wrap" id="placeDetail"></div></section>
+
+<style>
+.plan-stop{display:grid;grid-template-columns:2.2em minmax(0,2fr) minmax(0,7em) minmax(0,9em) auto;gap:8px;align-items:end;padding:10px 0;border-bottom:2px solid var(--line)}
+.plan-stop .n{font-weight:800;font-size:1.3rem;color:var(--acc);align-self:center}
+.plan-stop .acts{display:flex;gap:4px}
+.plan-stop .acts button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:800}
+@media(max-width:700px){.plan-stop{grid-template-columns:2em minmax(0,1fr) minmax(0,1fr)}.plan-stop .n{grid-row:span 2}.plan-stop .sel{grid-column:2/4}.plan-stop .acts{grid-column:1/4}}
+.total{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;font-size:1.15rem;margin-top:14px}
+.total b{font-size:2rem;font-family:Lora,serif;color:var(--acc)}
+.bud{height:14px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.bud i{display:block;height:100%;background:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+</style>
+<section class="view" id="v-planner" aria-labelledby="h-planner"><div class="wrap">
+ <h1 id="h-planner" tabindex="-1">Plan Your Date</h1>
+ <p>Өдөр, цаг, төсвөө оруулаад газруудаа дарааллаар нэмээрэй. Үнэ мэдэгдэж байгаа газарт дүн автоматаар бөглөгдөнө, бусдад нь өөрийн тооцоолсон дүнг бичнэ үү.</p>
+ <div class="panel">
+  <div class="two">
+   <div class="field"><label for="pDate">Өдөр</label><input id="pDate" type="date"></div>
+   <div class="field"><label for="pTime">Эхлэх цаг</label><input id="pTime" type="time"></div>
+   <div class="field"><label for="pBudget">Нийт төсөв (₮, 2 хүн)</label><input id="pBudget" type="number" min="0" step="1000" inputmode="numeric"></div>
+  </div>
+  <h2 style="font-size:1.25rem;margin-top:10px">Газрууд (дарааллаар)</h2>
+  <div id="stops"></div>
+  <div class="row"><button class="btn ghost" id="addStop" type="button">+ Газар нэмэх</button><button class="btn ghost" id="copyPlan" type="button">Төлөвлөгөө хуулах</button><button class="btn ghost" id="clearPlan" type="button">Цэвэрлэх</button></div>
+  <div class="total" role="status" aria-live="polite" id="planTotal"></div>
+  <div class="bud" aria-hidden="true"><i id="budBar" style="width:0"></i></div>
+ </div>
+</div></section>
+
+<section class="view" id="v-favorites" aria-labelledby="h-fav"><div class="wrap">
+ <h1 id="h-fav" tabindex="-1">My Favorites ♡</h1>
+ <ul class="grid" id="favList"></ul>
+</div></section>
+
+<style>.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px 14px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-weight:800}
+kbd{border:2px solid var(--line);border-radius:6px;padding:0 6px;background:var(--soft)}</style>
+<section class="view" id="v-guide" aria-labelledby="h-guide"><div class="wrap">
+ <h1 id="h-guide" tabindex="-1">How It Works · Хэрэглэх заавар</h1>
+ <ol class="steps">
+  <li><b>Газар хайх.</b> Дээд цэснээс "Газрууд"-ыг дарна. Нэр эсвэл онцлогоор хайж, төрөл, дүүрэг, уур амьсгал, цаг, үнээр шүүнэ.</li>
+  <li><b>Дэлгэрэнгүй харах.</b> Газрын нэр дээр дарж хаяг, цаг, утас, эх сурвалжийг харна. "Мэдээлэл тодруулах шаардлагатай" гэсэн бол очихоос өмнө утсаар лавлаарай.</li>
+  <li><b>Хадгалах.</b> ♡ товчийг дарвал "Дуртай" хэсэгт хадгалагдана.</li>
+  <li><b>Сэтгэгдэл үлдээх.</b> Дэлгэрэнгүй хуудасны доод хэсэгт од (1–5) сонгоод сэтгэгдлээ бичнэ.</li>
+  <li><b>Болзоо төлөвлөх.</b> "Төлөвлөгч" хэсэгт өдөр, цаг, төсвөө оруулж газруудаа нэмнэ. ↑ ↓ товчоор дарааллыг солино. Нийт дүн автоматаар нэмэгдэнэ.</li>
+  <li><b>Харагдацаа тохируулах.</b> A+ / A− товчоор фонтыг томруулж жижигрүүлнэ. "Өндөр контраст", "Хөдөлгөөн багасгах" товч ажиллана. Тохиргоо хадгалагдана.</li>
+  <li><b>Гараар удирдах.</b> <kbd>Tab</kbd> дараагийн товч, <kbd>Shift</kbd>+<kbd>Tab</kbd> өмнөх, <kbd>Enter</kbd> сонгох, <kbd>Space</kbd> чагтлах.</li>
+ </ol>
+</div></section>
+
+<section class="view" id="v-survey" aria-labelledby="h-survey"><div class="wrap" style="max-width:760px">
+ <h1 id="h-survey" tabindex="-1">Quick Survey · Богино судалгаа</h1>
+ <p>5 асуулт, 1 минут. Таны хариулт сайтыг сайжруулахад тусална.</p>
+ <form class="panel" id="surveyForm" novalidate></form>
+ <p id="surveyMsg" role="status" aria-live="polite"></p>
+</div></section>
+
+<section class="view" id="v-about" aria-labelledby="h-about"><div class="wrap" style="max-width:860px">
+ <h1 id="h-about" tabindex="-1">About Us · Бидний тухай</h1>
+ <div class="panel">
+  <h2 style="font-size:1.3rem">Бид ямар асуудлыг шийдэж байна вэ?</h2>
+  <p>Улаанбаатарт хосууд болзооны газар сонгохдоо гурван бэрхшээлтэй тулгардаг:</p>
+  <ul>
+   <li><b>Мэдээлэл тарсан.</b> Хаяг, цаг, утас нь Facebook, Google, аяллын сайт, найзын яриа гээд олон газар тарж, хоорондоо зөрүүтэй байдаг.</li>
+   <li><b>Сонгоход хэцүү.</b> Тайван уу, хөгжилтэй юу, романтик уу гэдгийг урьдчилан мэдэхэд хүндрэлтэй.</li>
+   <li><b>Төсөв тооцоход хэцүү.</b> Нэг оройд хэд, хэдэн газар очвол нийт хэдэн төгрөг гарахыг тооцоолох хэрэгсэл байхгүй.</li>
+  </ul>
+  <p>"Date With Me ♡" эдгээрийг нэг дор шийднэ: эх сурвалжтай мэдээллийг нэгтгэж, уур амьсгал, үнэ, цагаар шүүж, төлөвлөгчөөр дүнг автоматаар нэмнэ. Эх сурвалж зөрүүтэй эсвэл олдоогүй мэдээллийг бид <span class="unk">"Мэдээлэл тодруулах шаардлагатай"</span> гэж ил тод харуулна.</p>
+  <p>Мөн хөгжлийн бэрхшээлтэй хэрэглэгчдэд зориулж дэлгэц уншигч, гарын удирдлага, том фонт, өндөр контрастыг дэмждэг.</p>
+  <p class="note">Мэдээллийг 2026 оны 12-р сард нийтэд нээлттэй эх сурвалжаас цуглуулсан. Газар бүрийн дэлгэрэнгүй хуудсанд эх сурвалжийн холбоос бий. Ажлын цаг, үнэ өөрчлөгдөж болох тул очихоосоо өмнө лавлана уу.</p>
+ </div>
+</div></section>
+</main>
+
+<style>footer{background:var(--soft);padding:26px 0;margin-top:20px}footer p{margin:4px 0}</style>
+<footer><div class="wrap">
+ <p><b>Date With Me ♡</b> · Улаанбаатарын хосуудад зориулав.</p>
+ <p id="modeNote" class="meta"></p>
+</div></footer>
+
+<script>
+{
+/* ===== ТОХИРГОО: Supabase ба YouTube ===== */
+const CONFIG = {
+  FACEBOOK_APP_ID: "",     // developers.facebook.com → My Apps → App ID
+  GOOGLE_CLIENT_ID: "",    // Google Cloud Console → Credentials → OAuth Client ID (Web)
+  SUPABASE_URL: "",        // ж: https://xxxx.supabase.co
+  SUPABASE_ANON_KEY: "",   // Project Settings → API → anon public key
+  YOUTUBE_IDS: ["jMH9zji_dAA","_Tt_znSqdHI"]           // ж: dQw4w9WgXcQ (youtube.com/watch?v= -ийн дараах хэсэг)
+};
+const UNK = "Мэдээлэл тодруулах шаардлагатай";
+
+/* ===== ГАЗРЫН ӨГӨГДӨЛ (зөвхөн эх сурвалжтай; null = тодорхойгүй) ===== */
+const PLACES = [
+ {id:"millies-espresso",name:"Millie's Espresso",type:"Кафе",district:"Сүхбаатар",
+  address:"Жамъян гүний гудамж, 5/3 байр, 1 давхар (Чойжин ламын сүм музейн баруун талд)",
+  priceMin:null,priceMax:null,priceNote:"Tripadvisor дээр $$–$$$ ангилалтай",
+  hours:"Да–Бя 08:00–20:00, Ня 09:00–15:00",slots:["morning","day","evening"],phone:"+976 11 33 0338",web:null,
+  rating:{value:4.4,count:424,src:"Tripadvisor"},moods:["тайван"],dateTypes:["Өглөөний кофе","Брэнч","Өдрийн болзоо"],
+  features:["Бургер, нарийн боов","Гэр бүлийн дулаан орчин"],icon:"cup",added:"2026-12-16",
+  sources:[["Tripadvisor","https://www.tripadvisor.com/--d1159101.html"],["travelm.de","https://travelm.de/en-US/place/chij4bnvkeisll0rjroo8s0dfkq-en-millies-espresso"]]},
+ {id:"cafe-numur",name:"Café Numur",type:"Кафе",district:"Сүхбаатар",
+  address:"Энхтайваны өргөн чөлөө, СБД 4-р хороо",priceMin:null,priceMax:null,priceNote:null,
+  hours:"Өдөр бүр 07:00–22:00",slots:["morning","day","evening","late"],phone:"7511 1133",web:"https://numur.mn",
+  rating:null,moods:["тайван"],dateTypes:["Кофе болзоо","Хамт ном унших, ажиллах"],
+  features:["Суудал бүрт цахилгааны залгуур","Бяслагтай бялуу"],icon:"cup",added:"2026-12-16",
+  sources:[["TravelPal","https://travelpal.ai/destinations/asia/mongolia/ulaanbaatar/cafe-numur-enkhtaivany-orgon-cholo"]]},
+ {id:"fat-cat-jazz",name:"Fat Cat Jazz Club",type:"Амьд хөгжим / баар",district:"Сүхбаатар",
+  address:"Жамъян гүний гудамж 5-1, Veranda ресторан байрлах барилгын B1 давхар",
+  priceMin:null,priceMax:null,priceNote:"TableAgent дээр $ ангилалтай. Тоглолтын тасалбарыг үүдэнд бэлнээр төлсөн тухай сэтгэгдэл бий",
+  hours:null,hoursNote:"18:00-аас нээгдэнэ. Хаах цаг (01:00 эсвэл 02:00), Ням гараг ажиллах эсэх нь эх сурвалжид зөрүүтэй",
+  slots:["evening","late"],phone:null,phoneNote:"Эх сурвалжид 3 өөр дугаар бичигдсэн",web:"https://www.fatcatjazzclub.com/",
+  rating:null,moods:["романтик","хөгжилтэй"],dateTypes:["Оройн болзоо","Жазз хөгжим"],
+  features:["Амьд жазз тоглолт","Урьдчилан захиалахыг зөвлөдөг","2018 оноос үйл ажиллагаа явуулж буй"],icon:"music",added:"2026-12-16",
+  sources:[["TableAgent","https://tableagent.com/ulaanbaatar/fat-cat-jazz-club/"],["Jazz Day 2026","https://jazzday.com/?p=45283"],["Kupi","https://kupi.com/en-ae/explore/mongolia/ulaanbaatar/fat-cat-jazz-club-ulaanbaatar"]]},
+ {id:"inde",name:"INDE – Authentic & Fusion Restaurant",type:"Ресторан",district:"Сүхбаатар",
+  address:"Сөүлийн гудамж 14",priceMin:null,priceMax:null,priceNote:"TableAgent дээр $ ангилалтай",
+  hours:"Да–Бя 11:00–23:45, Ня 11:00–23:00",slots:["day","evening","late"],phone:"8933 0200",web:null,
+  rating:null,moods:["романтик","тайван"],dateTypes:["Оройн зоог","Өдрийн хоол"],
+  features:["Энэтхэг болон fusion хоол","Visa, MasterCard, бэлэн мөнгө","Захиалга өгөхийг зөвлөдөг"],icon:"plate",added:"2026-12-16",
+  sources:[["TableAgent","https://tableagent.com/ulaanbaatar/inde-restaurant/"]]},
+ {id:"hazara",name:"Hazara Indian Restaurant",type:"Ресторан",district:"Баянзүрх",
+  address:"Энхтайваны өргөн чөлөө, Бөхийн өргөөний ард (БЗД 6-р хороо)",priceMin:null,priceMax:null,priceNote:"Эх сурвалжид үнийн ангилал зөрүүтэй",
+  hours:null,hoursNote:"Эх сурвалжид ажлын цаг зөрүүтэй",slots:["evening"],phone:"+976 9919 5007",web:null,
+  rating:null,moods:["романтик"],dateTypes:["Оройн зоог"],
+  features:["1997 онд байгуулагдсан","Хойд Энэтхэгийн хоол","Эртний хаалга, өнгөлөг майхан бүхий дулаан орчин","Цагаан хоолтон, халал сонголттой"],icon:"plate",added:"2026-12-16",
+  sources:[["Wanderlog","https://wanderlog.com/place/details/1137744/hazara-indian-restaurant"],["Trip.com","https://nz.trip.com/restaurant/mongolia/ulaanbaatar/detail/Hazara%20Indian%20Restaurant-19733478"],["Tripadvisor","https://www.tripadvisor.in/Restaurant_Review-g293956-d780326-Reviews-Hazara-Ulaanbaatar.html"]]},
+ {id:"blue-sky-lounge",name:"Blue Sky Lounge",type:"Лаунж / баар",district:"Сүхбаатар",
+  address:"Энхтайваны өргөн чөлөө 17, Blue Sky цамхагийн 23–24 давхар (Чингисийн талбайн өмнө)",
+  priceMin:null,priceMax:null,priceNote:"Trip.com дээр $$–$$$ ангилалтай",
+  hours:"Өдөр бүр 17:00–02:00",slots:["evening","late"],phone:"7010-0505 (дотуур 2304)",web:"https://hotelbluesky.mn/restaurants/blue-sky-lounge-sky-lounge",
+  rating:null,moods:["романтик"],dateTypes:["Нар жаргах үеийн болзоо","Оройн ундаа"],
+  features:["Хотын панорам үзэмж","Баасан гарагт амьд хөгжим","3 VIP өрөө"],icon:"glass",added:"2026-12-16",
+  sources:[["Blue Sky зочид буудал (албан ёсны)","https://hotelbluesky.mn/services"],["Trip.com","https://ae.trip.com/restaurant/mongolia/ulaanbaatar/detail/Blue%20Sky%20Lounge-19733756"]]},
+ {id:"zaisan",name:"Зайсан толгойн дурсгал",type:"Үзэсгэлэнт газар",district:"Хан-Уул",
+  address:"Зайсан толгой, Хан-Уул дүүргийн 11-р хороо",priceMin:0,priceMax:0,priceNote:"Үнэ төлбөргүй",
+  hours:"24 цаг",slots:["morning","day","evening","late"],phone:null,web:null,
+  rating:null,moods:["романтик","тайван"],dateTypes:["Алхалт","Шөнийн гэрэлт хот үзэх","Зураг авах"],
+  features:["Хот, Туул голын панорам үзэмж","Доороос 612 шат, дээд зогсоолоос ~300 шат","Өвөл шат мөстэй, гулгамтгай байдаг. Болгоомжтой яваарай"],icon:"mount",added:"2026-12-16",
+  sources:[["Meanwhile in Mongolia","https://meanwhileinmongolia.com/zaisan-memorial/"],["AAA","https://www.aaa.com/tripcanvas/attraction/zaisan-memorial-VA25213"],["Wikipedia","https://en.wikipedia.org/wiki/Zaisan_Memorial"]]},
+ {id:"sky-resort",name:"Sky Resort (цанын бааз)",type:"Үйл ажиллагаа",district:"Баянзүрх",
+  address:null,priceMin:45000,priceMax:45000,priceNote:"3 цагийн тасалбар 45,000₮ (2025 оны 2-р сарын блог). Шинэ улирлын үнийг лавлана уу",
+  hours:"Улирал: 11-р сарын сүүл – 4-р сарын эхэн, 09:00–22:00 (шөнийн цана 18:00–22:00)",slots:["morning","day","evening","late"],phone:null,web:null,
+  rating:null,moods:["хөгжилтэй"],dateTypes:["Идэвхтэй болзоо","Өвлийн болзоо"],
+  features:["Цана, сноуборд түрээс","Гэрэлтүүлэгтэй шөнийн гулгалт","Цанын сургалт"],icon:"snow",added:"2026-12-16",
+  sources:[["Skiresort.info","https://skiresort.info/ski-resort/sky-resort-ulaanbaatar"],["Planet Skier (2025)","https://planetskier.blogspot.com/2025/02/skyresort-mongolias-best-and-only-ski.html"],["Wikipedia","https://en.wikipedia.org/wiki/Sky_Resort"]]},
+ {id:"tumen-ekh",name:"Түмэн Эх чуулгын тоглолт",type:"Соёлын тоглолт",district:null,
+  address:null,priceMin:null,priceMax:null,priceNote:"Эх сурвалжид үнэ зөрүүтэй",
+  hours:null,hoursNote:"Оройн тоглолт (ихэвчлэн 18:00 орчим). Тоглох байр, цагийг лавлана уу",slots:["evening"],phone:null,web:null,
+  rating:null,moods:["хөгжилтэй","романтик"],dateTypes:["Соёлын болзоо"],
+  features:["1989 онд байгуулагдсан","Хөөмий, ардын бүжиг, уран нугаралт","~1 цагийн тоглолт"],icon:"music",added:"2026-12-16",
+  sources:[["Lonely Planet","https://www.lonelyplanet.com/mongolia/entertainment"],["Wanderlog","https://app.wanderlog.com/place/details/1718374"]]},
+ {id:"ub-comedy",name:"UB Comedy Club",type:"Үйл ажиллагаа",district:"Сүхбаатар",
+  address:"Сөүлийн гудамж 14, Сант Асар төв, 2 давхар (СБД 2-р хороо)",priceMin:null,priceMax:null,priceNote:null,
+  hours:null,hoursNote:"Шоу орой эхэлдэг. Хуваарийг лавлана уу",slots:["evening","late"],phone:"+976 7722 4242",web:"https://www.ubcomedy.mn",
+  rating:null,moods:["хөгжилтэй"],dateTypes:["Инээдмийн шоу","Оройн болзоо"],
+  features:["Амьд stand-up шоу","Баар"],icon:"mic",added:"2026-12-16",
+  sources:[["Kupi","https://www.kupi.com/en-ae/explore/mongolia/ulaanbaatar/ub-comedy-club"],["Discover Mongolia (2026)","https://www.discovermongolia.mn/blogs/Night-life-in-ulaanbaatar"]]}
+];
+
+/* ===== Туслах функц ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mnt=n=>new Intl.NumberFormat("mn-MN").format(Math.round(n))+"₮";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const val=v=>v==null||v===""?`<span class="unk">${UNK}</span>`:esc(v);
+const priceText=p=>p.priceMin==null?`<span class="unk">${UNK}</span>`:(p.priceMin===0?"Үнэгүй":mnt(p.priceMin)+(p.priceMax&&p.priceMax!==p.priceMin?" – "+mnt(p.priceMax):""));
+const mapUrl=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+" Ulaanbaatar");
+const ICONS={cup:'<path d="M14 24h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z M44 28h4a6 6 0 0 1 0 12h-4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 10c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10" stroke="currentColor" stroke-width="3" fill="none"/>',
+ music:'<path d="M24 46V14l24-6v32" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="18" cy="46" r="7" fill="currentColor"/><circle cx="42" cy="40" r="7" fill="currentColor"/>',
+ plate:'<circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="32" r="9" fill="currentColor" opacity=".35"/><path d="M6 14v14M10 14v14M8 28v24M58 14c-4 0-6 6-6 14h6v24" fill="none" stroke="currentColor" stroke-width="3"/>',
+ glass:'<path d="M16 10h32L32 32z M32 32v18M22 54h20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="46" cy="14" r="3" fill="currentColor"/>',
+ mount:'<path d="M4 52L24 20l10 14 8-10 18 28z" fill="currentColor" opacity=".8"/><circle cx="48" cy="14" r="6" fill="currentColor"/>',
+ snow:'<path d="M32 6v52M9 19l46 26M9 45l46-26M26 10l6 6 6-6M26 54l6-6 6 6" fill="none" stroke="currentColor" stroke-width="4"/>',
+ mic:'<rect x="24" y="6" width="16" height="28" rx="8" fill="currentColor"/><path d="M16 28a16 16 0 0 0 32 0M32 44v12M22 56h20" fill="none" stroke="currentColor" stroke-width="4"/>'};
+const icon=(k,lbl)=>`<svg viewBox="0 0 64 64" role="img" aria-label="${esc(lbl)}" style="color:var(--acc)">${ICONS[k]||ICONS.cup}</svg>`;
+
+/* ===== Supabase (тохируулаагүй бол localStorage ашиглана) ===== */
+let sb=null;
+async function initSupabase(){
+  if(!CONFIG.SUPABASE_URL||!CONFIG.SUPABASE_ANON_KEY)return;
+  try{
+    await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session)await sb.auth.signInAnonymously();
+    const {data,error}=await sb.from("places").select("*").eq("verified",true);
+    if(!error&&data&&data.length){PLACES.length=0;data.forEach(r=>PLACES.push({...r,slots:r.slots||[],moods:r.moods||[],dateTypes:r.date_types||[],features:r.features||[],priceMin:r.price_min,priceMax:r.price_max,priceNote:r.price_note,hoursNote:r.hours_note,phoneNote:r.phone_note,rating:r.ext_rating?{value:r.ext_rating,count:r.ext_rating_count,src:r.ext_rating_src}:null,added:r.created_at,sources:r.sources||[]}))}
+    const f=await sb.from("favorites").select("place_id");
+    if(!f.error)favs=new Set(f.data.map(x=>x.place_id));
+  }catch(e){sb=null;console.warn("Supabase холбогдсонгүй, localStorage ашиглана",e)}
+}
+const db={
+  async reviews(pid){
+    if(sb){const {data}=await sb.from("reviews").select("author,rating,comment,created_at").eq("place_id",pid).order("created_at",{ascending:false});return data||[]}
+    return store.get("dwm_reviews",{})[pid]||[];
+  },
+  async addReview(pid,r){
+    if(sb){const {error}=await sb.from("reviews").insert({place_id:pid,author:r.author,rating:r.rating,comment:r.comment});if(error)throw error;return}
+    const all=store.get("dwm_reviews",{});(all[pid]=all[pid]||[]).unshift({...r,created_at:new Date().toISOString()});store.set("dwm_reviews",all);
+  },
+  async allRatings(){
+    if(sb){const {data}=await sb.from("reviews").select("place_id,rating");const m={};(data||[]).forEach(x=>(m[x.place_id]=m[x.place_id]||[]).push(x.rating));return m}
+    const all=store.get("dwm_reviews",{}),m={};for(const k in all)m[k]=all[k].map(x=>x.rating);return m;
+  },
+  async toggleFav(pid,on){
+    if(sb){if(on)await sb.from("favorites").insert({place_id:pid});else await sb.from("favorites").delete().eq("place_id",pid)}
+  },
+  async survey(ans){
+    if(sb){const {error}=await sb.from("survey_responses").insert({answers:ans});if(error)throw error;return}
+    const a=store.get("dwm_survey",[]);a.push({answers:ans,created_at:new Date().toISOString()});store.set("dwm_survey",a);
+  }
+};
+
+/* ===== Хүртээмжийн тохиргоо ===== */
+const pref=store.get("dwm_a11y",{fs:100,hc:false,rm:false});
+function applyPref(){
+  document.documentElement.style.setProperty("--fs",pref.fs+"%");
+  document.documentElement.classList.toggle("hc",pref.hc);
+  document.documentElement.classList.toggle("rm",pref.rm);
+  $("#hcBtn").setAttribute("aria-pressed",pref.hc);$("#rmBtn").setAttribute("aria-pressed",pref.rm);
+  store.set("dwm_a11y",pref);
+}
+$("#fsUp").onclick=()=>{pref.fs=Math.min(150,pref.fs+12.5);applyPref()};
+$("#fsDown").onclick=()=>{pref.fs=Math.max(87.5,pref.fs-12.5);applyPref()};
+$("#fsReset").onclick=()=>{pref.fs=100;applyPref()};
+$("#hcBtn").onclick=()=>{pref.hc=!pref.hc;applyPref()};
+$("#rmBtn").onclick=()=>{pref.rm=!pref.rm;applyPref()};
+applyPref();
+
+/* ===== Дуртай ===== */
+let favs=new Set(store.get("dwm_favs",[]));
+function setFav(pid){
+  const on=!favs.has(pid);on?favs.add(pid):favs.delete(pid);
+  store.set("dwm_favs",[...favs]);db.toggleFav(pid,on).catch(()=>{});
+  updateFavCount();route(true);
+}
+function updateFavCount(){$("#favCount").textContent=favs.size?`(${favs.size})`:""}
+
+/* ===== Карт ===== */
+let ratingMap={};
+const avg=pid=>{const a=ratingMap[pid];return a&&a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+function cardHTML(p){
+  const a=avg(p.id),f=favs.has(p.id);
+  return `<li class="card"><div class="pic">${icon(p.icon,p.type+" — бодит зураг удахгүй нэмэгдэнэ")}</div><div class="body">
+   <h3><a href="#place-${esc(p.id)}">${esc(p.name)}</a></h3>
+   <div class="meta">${esc(p.type)} · ${p.district?esc(p.district)+" дүүрэг":`<span class="unk">Дүүрэг тодруулах</span>`}</div>
+   <div class="meta">Үнэ: ${priceText(p)}</div>
+   <div class="meta">Үнэлгээ: ${a!=null?`★ ${a.toFixed(1)} (сайтын ${ratingMap[p.id].length} сэтгэгдэл)`:p.rating?`★ ${p.rating.value} (${esc(p.rating.src)}, ${p.rating.count})`:"Одоогоор үнэлгээ алга"}</div>
+   <div class="tags">${p.moods.map(m=>`<span class="tag">${esc(m)}</span>`).join("")}</div>
+   <div class="row"><a class="btn ghost" href="#place-${esc(p.id)}">Дэлгэрэнгүй</a>
+   <button class="btn ghost fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${f}" aria-label="${esc(p.name)} — дуртайд ${f?"хадгалсан":"хадгалах"}">${f?"♥":"♡"}</button></div>
+  </div></li>`;
+}
+
+/* ===== Шүүлтүүр ===== */
+const uniq=k=>[...new Set(PLACES.map(p=>p[k]).filter(Boolean))].sort();
+function fillSelects(){
+  $("#fType").innerHTML=`<option value="">Бүгд</option>`+uniq("type").map(t=>`<option>${esc(t)}</option>`).join("");
+  $("#fDist").innerHTML=`<option value="">Бүгд</option>`+uniq("district").map(t=>`<option>${esc(t)}</option>`).join("");
+}
+function renderList(){
+  const q=$("#fQ").value.trim().toLowerCase(),t=$("#fType").value,d=$("#fDist").value,m=$("#fMood").value,tm=$("#fTime").value,
+   max=$("#fMax").value===""?null:+$("#fMax").value,unk=$("#fUnk").checked,so=$("#fSort").value;
+  let r=PLACES.filter(p=>(!q||[p.name,p.type,...p.features,...p.dateTypes].join(" ").toLowerCase().includes(q))
+   &&(!t||p.type===t)&&(!d||p.district===d)&&(!m||p.moods.includes(m))&&(!tm||p.slots.includes(tm))
+   &&(p.priceMin==null?unk:(max==null||p.priceMin<=max)));
+  const pr=p=>p.priceMin==null?Infinity:p.priceMin,rt=p=>avg(p.id)??p.rating?.value??-1;
+  if(so==="pa")r.sort((a,b)=>pr(a)-pr(b));
+  if(so==="pd")r.sort((a,b)=>(b.priceMin??-1)-(a.priceMin??-1));
+  if(so==="r")r.sort((a,b)=>rt(b)-rt(a));
+  if(so==="n")r.sort((a,b)=>String(b.added).localeCompare(String(a.added)));
+  $("#placeList").innerHTML=r.length?r.map(cardHTML).join(""):`<li class="empty">Тохирох газар олдсонгүй. Шүүлтүүрээ өөрчилж үзнэ үү.</li>`;
+  $("#resCount").textContent=`${r.length} газар олдлоо.`;
+}
+$("#filterForm").addEventListener("input",renderList);
+$("#filterForm").addEventListener("reset",()=>setTimeout(renderList));
+$("#filterForm").addEventListener("submit",e=>e.preventDefault());
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(b)setFav(b.dataset.fav)});
+
+/* ===== Дэлгэрэнгүй ===== */
+async function renderDetail(id){
+  const p=PLACES.find(x=>x.id===id),el=$("#placeDetail");
+  if(!p){el.innerHTML=`<h1 tabindex="-1" id="h-place">Газар олдсонгүй</h1><a href="#places">Буцах</a>`;return}
+  const revs=await db.reviews(id),f=favs.has(id);
+  el.innerHTML=`<p><a href="#places">← Бүх газар</a></p>
+  <h1 id="h-place" tabindex="-1">${esc(p.name)}</h1>
+  <div class="detail"><div>
+   <div class="big">${icon(p.icon,p.name+" — "+p.type)}</div>
+   <p class="meta" style="margin-top:-6px">Бодит зураг: <span class="unk">${UNK}</span></p>
+   <div class="panel"><h2 style="font-size:1.2rem">Мэдээлэл</h2><dl class="info">
+    <dt>Төрөл</dt><dd>${esc(p.type)}</dd>
+    <dt>Дүүрэг</dt><dd>${val(p.district)}</dd>
+    <dt>Хаяг</dt><dd>${val(p.address)}</dd>
+    <dt>Үнэ (MNT)</dt><dd>${priceText(p)}${p.priceNote?`<br><small>${esc(p.priceNote)}</small>`:""}</dd>
+    <dt>Ажлын цаг</dt><dd>${val(p.hours)}${p.hoursNote?`<br><small>${esc(p.hoursNote)}</small>`:""}</dd>
+    <dt>Утас</dt><dd>${val(p.phone)}${p.phoneNote?`<br><small>${esc(p.phoneNote)}</small>`:""}</dd>
+    <dt>Вэб</dt><dd>${p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\//,""))}</a>`:`<span class="unk">${UNK}</span>`}</dd>
+    <dt>Гадны үнэлгээ</dt><dd>${p.rating?`★ ${p.rating.value} / 5 (${esc(p.rating.src)}, ${p.rating.count} сэтгэгдэл)`:`<span class="unk">${UNK}</span>`}</dd>
+    <dt>Уур амьсгал</dt><dd>${p.moods.map(esc).join(", ")}</dd>
+    <dt>Болзооны төрөл</dt><dd>${p.dateTypes.map(esc).join(", ")}</dd>
+    <dt>Онцлог</dt><dd><ul style="margin:0;padding-left:1.1em">${p.features.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></dd>
+   </dl>
+   <div class="row"><a class="btn" href="${mapUrl(p)}" target="_blank" rel="noopener">Газрын зураг дээр харах</a>
+    <button class="btn ghost fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${f}">${f?"♥ Хадгалсан":"♡ Дуртайд хадгалах"}</button>
+    <button class="btn ghost" type="button" id="toPlan">+ Төлөвлөгөөнд нэмэх</button></div>
+   </div>
+   <p class="note" style="margin-top:12px"><b>Эх сурвалж:</b> ${p.sources.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}<br>Мэдээлэл өөрчлөгдсөн байж болзошгүй тул очихоосоо өмнө лавлана уу.</p>
+  </div>
+  <div class="panel"><h2 style="font-size:1.2rem">Сэтгэгдэл (${revs.length})</h2>
+   <form id="revForm" novalidate>
+    <fieldset><legend>Үнэлгээ (заавал)</legend><div class="stars">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rating" value="${n}"> ${"★".repeat(n)}<span class="sr"> ${n} од</span></label>`).join("")}</div>
+     <p class="err" id="eRating" hidden>Үнэлгээгээ 1–5 одоор сонгоно уу.</p></fieldset>
+    <div class="field"><label for="rName">Нэр (заавал биш)</label><input id="rName" maxlength="40" autocomplete="nickname"></div>
+    <div class="field"><label for="rText">Сэтгэгдэл (заавал, 5–500 тэмдэгт)</label><textarea id="rText" rows="3" maxlength="500" aria-describedby="eText"></textarea><p class="err" id="eText" hidden>Сэтгэгдэл дор хаяж 5 тэмдэгт байх ёстой.</p></div>
+    <button class="btn" type="submit">Илгээх</button><p role="status" aria-live="polite" id="revMsg"></p>
+   </form>
+   <div id="revList">${revs.length?revs.map(r=>`<div class="rev"><b>${esc(r.author||"Зочин")}</b> · <span aria-label="${r.rating} од">${"★".repeat(r.rating)}</span><br>${esc(r.comment)}</div>`).join(""):`<p>Анхны сэтгэгдлийг та үлдээгээрэй ♡</p>`}</div>
+  </div></div>`;
+  $("#toPlan").onclick=()=>{plan.stops.push({id:p.id,time:"",cost:p.priceMin??""});savePlan();location.hash="planner"};
+  $("#revForm").onsubmit=async e=>{
+    e.preventDefault();const fm=e.target,rt=fm.querySelector("[name=rating]:checked"),tx=$("#rText").value.trim();
+    $("#eRating").hidden=!!rt;$("#eText").hidden=tx.length>=5;$("#rText").setAttribute("aria-invalid",tx.length<5);
+    if(!rt){fm.querySelector("[name=rating]").focus();return}if(tx.length<5){$("#rText").focus();return}
+    try{await db.addReview(p.id,{author:$("#rName").value.trim().slice(0,40),rating:+rt.value,comment:tx.slice(0,500)});
+     ratingMap=await db.allRatings();await renderDetail(p.id);$("#revMsg").textContent="Баярлалаа! Сэтгэгдэл нэмэгдлээ.";$("#revList").focus?.()}
+    catch(err){$("#revMsg").textContent="Алдаа гарлаа. Дахин оролдоно уу."}
+  };
+}
+
+/* ===== Төлөвлөгч ===== */
+const plan=store.get("dwm_plan",{date:"",time:"",budget:"",stops:[]});
+const savePlan=()=>store.set("dwm_plan",plan);
+function renderPlanner(){
+  $("#pDate").value=plan.date;$("#pTime").value=plan.time;$("#pBudget").value=plan.budget;
+  const opts=id=>`<option value="">— Газар сонгох —</option>`+PLACES.map(p=>`<option value="${esc(p.id)}"${p.id===id?" selected":""}>${esc(p.name)}</option>`).join("");
+  $("#stops").innerHTML=plan.stops.length?plan.stops.map((s,i)=>`<div class="plan-stop" data-i="${i}">
+   <span class="n" aria-hidden="true">${i+1}</span>
+   <div class="field sel" style="margin:0"><label for="ps${i}">${i+1}-р газар</label><select id="ps${i}" data-k="id">${opts(s.id)}</select></div>
+   <div class="field" style="margin:0"><label for="pt${i}">Цаг</label><input id="pt${i}" type="time" data-k="time" value="${esc(s.time)}"></div>
+   <div class="field" style="margin:0"><label for="pc${i}">Зардал (₮)</label><input id="pc${i}" type="number" min="0" step="1000" inputmode="numeric" data-k="cost" value="${esc(s.cost)}"></div>
+   <div class="acts"><button type="button" data-a="up" aria-label="${i+1}-р газрыг дээш">↑</button><button type="button" data-a="down" aria-label="${i+1}-р газрыг доош">↓</button><button type="button" data-a="del" aria-label="${i+1}-р газрыг устгах">✕</button></div>
+  </div>`).join(""):`<p class="empty">Одоогоор газар нэмээгүй байна.</p>`;
+  renderTotal();
+}
+function renderTotal(){
+  const tot=plan.stops.reduce((s,x)=>s+(+x.cost||0),0),b=+plan.budget||0,miss=plan.stops.filter(x=>x.cost===""||x.cost==null).length;
+  $("#planTotal").innerHTML=`<span>Нийт: <b>${mnt(tot)}</b></span>${b?`<span>${tot<=b?`Төсөвт багтаж байна. Үлдэгдэл ${mnt(b-tot)}`:`<span class="err" style="display:inline">Төсвөөс ${mnt(tot-b)} хэтэрсэн байна</span>`}</span>`:""}${miss?`<span class="unk">${miss} газрын зардлыг оруулаагүй</span>`:""}`;
+  $("#budBar").style.width=b?Math.min(100,tot/b*100)+"%":"0";
+}
+$("#stops").addEventListener("input",e=>{const k=e.target.dataset.k,i=+e.target.closest(".plan-stop").dataset.i;if(!k)return;
+  plan.stops[i][k]=e.target.value;
+  if(k==="id"){const p=PLACES.find(x=>x.id===e.target.value);if(p&&p.priceMin!=null&&plan.stops[i].cost===""){plan.stops[i].cost=p.priceMin;$("#pc"+i).value=p.priceMin}}
+  savePlan();renderTotal()});
+$("#stops").addEventListener("click",e=>{const a=e.target.dataset.a;if(!a)return;const i=+e.target.closest(".plan-stop").dataset.i,s=plan.stops;
+  if(a==="up"&&i>0)[s[i-1],s[i]]=[s[i],s[i-1]];if(a==="down"&&i<s.length-1)[s[i+1],s[i]]=[s[i],s[i+1]];if(a==="del")s.splice(i,1);
+  savePlan();renderPlanner();const t=$(`[data-i="${Math.max(0,Math.min(s.length-1,a==="up"?i-1:a==="down"?i+1:i))}"] [data-a="${a==="del"?"del":a}"]`);t&&t.focus()});
+["pDate","pTime","pBudget"].forEach(id=>$("#"+id).addEventListener("input",e=>{plan[{pDate:"date",pTime:"time",pBudget:"budget"}[id]]=e.target.value;savePlan();renderTotal()}));
+$("#addStop").onclick=()=>{plan.stops.push({id:"",time:"",cost:""});savePlan();renderPlanner();$("#ps"+(plan.stops.length-1)).focus()};
+$("#clearPlan").onclick=()=>{plan.stops=[];savePlan();renderPlanner()};
+$("#copyPlan").onclick=async()=>{
+  const txt=`Date With Me ♡ төлөвлөгөө\nӨдөр: ${plan.date||"-"}  Эхлэх: ${plan.time||"-"}\n`+plan.stops.map((s,i)=>`${i+1}. ${PLACES.find(p=>p.id===s.id)?.name||"-"} ${s.time||""} — ${s.cost!==""?mnt(+s.cost):"зардал оруулаагүй"}`).join("\n")+`\nНийт: ${mnt(plan.stops.reduce((a,x)=>a+(+x.cost||0),0))}`;
+  try{await navigator.clipboard.writeText(txt);$("#planTotal").insertAdjacentHTML("beforeend","<span>Хуулагдлаа ✓</span>")}catch(e){$("#planTotal").insertAdjacentHTML("beforeend","<span>Хуулах боломжгүй байна</span>")}
+};
+
+/* ===== Судалгаа ===== */
+const Q=[
+ {id:"q1",t:"Болзооны газраа ихэвчлэн хаанаас олдог вэ?",type:"radio",o:["Facebook / Instagram","Google Maps","Найз нөхдөөс","Өөр"]},
+ {id:"q2",t:"Газар сонгоход хамгийн хэцүү зүйл юу вэ?",type:"radio",o:["Мэдээлэл тарсан","Үнийг мэдэхгүй","Уур амьсгалыг мэдэхгүй","Цагийн хуваарь"]},
+ {id:"q3",t:"Нэг болзоонд ихэвчлэн хэдэн төгрөг зарцуулдаг вэ? (2 хүн)",type:"radio",o:["50,000₮-с бага","50,000–100,000₮","100,000–200,000₮","200,000₮-с их"]},
+ {id:"q4",t:"Энэ сайтын аль функц хамгийн хэрэгтэй санагдсан бэ?",type:"radio",o:["Шүүлтүүр","Төлөвлөгч","Дуртай хадгалах","Сэтгэгдэл"]},
+ {id:"q5",t:"Сайтыг сайжруулах санал (заавал биш)",type:"text"}];
+$("#surveyForm").innerHTML=Q.map(q=>q.type==="radio"?`<fieldset aria-describedby="e-${q.id}"><legend><b>${esc(q.t)}</b></legend>${q.o.map((o,i)=>`<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="radio" name="${q.id}" value="${esc(o)}"> ${esc(o)}</label>`).join("")}<p class="err" id="e-${q.id}" hidden>Энэ асуултад хариулна уу.</p></fieldset>`
+ :`<div class="field"><label for="${q.id}">${esc(q.t)}</label><textarea id="${q.id}" name="${q.id}" rows="3" maxlength="500"></textarea></div>`).join("")+`<button class="btn" type="submit">Илгээх</button>`;
+$("#surveyForm").onsubmit=async e=>{
+  e.preventDefault();const ans={};let first=null;
+  Q.forEach(q=>{if(q.type==="radio"){const c=e.target.querySelector(`[name=${q.id}]:checked`);$("#e-"+q.id).hidden=!!c;if(!c&&!first)first=e.target.querySelector(`[name=${q.id}]`);ans[q.id]=c?.value}else ans[q.id]=e.target[q.id].value.trim().slice(0,500)});
+  if(first){first.focus();$("#surveyMsg").textContent="Зарим асуултад хариулаагүй байна.";return}
+  try{await db.survey(ans);e.target.reset();$("#surveyMsg").textContent="Баярлалаа! Таны хариулт хадгалагдлаа ♡ (Нийт "+(sb?"":store.get("dwm_survey",[]).length+" ")+"хариулт)"}
+  catch(err){$("#surveyMsg").textContent="Хадгалахад алдаа гарлаа. Дахин оролдоно уу."}
+};
+
+/* ===== Видео ===== */
+$("#video").innerHTML=CONFIG.YOUTUBE_IDS.length
+ ?CONFIG.YOUTUBE_IDS.map((id,i)=>`<div style="aspect-ratio:16/9;border-radius:22px;overflow:hidden;margin-bottom:8px"><iframe style="width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Date With Me видео ${i+1}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="margin-bottom:18px"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">Видео ${i+1}-г YouTube дээр нээх</a></p>`).join("")
+ :`<div class="empty">Танилцуулга видео удахгүй нэмэгдэнэ.</div>`;
+
+/* ===== Чиглүүлэгч (#hash) ===== */
+function route(keepFocus){
+  const h=location.hash.slice(1)||"home",isPlace=h.startsWith("place-"),v=isPlace?"place":h;
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  if(!$("#v-"+v)){location.hash="home";return}
+  document.querySelectorAll("nav.main a").forEach(a=>{if(a.getAttribute("href")==="#"+(isPlace?"places":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const titles={home:"Нүүр",places:"Газрууд",planner:"Төлөвлөгч",favorites:"Дуртай",guide:"Заавар",survey:"Судалгаа",about:"Бидний тухай"};
+  const done=()=>{document.title=(isPlace?(PLACES.find(p=>"place-"+p.id===h)?.name||"Газар"):titles[v])+" · Date With Me ♡";if(!keepFocus){const t=document.querySelector(`#v-${v} h1`);t&&t.focus();window.scrollTo(0,0)}};
+  if(v==="places")renderList();
+  if(v==="planner")renderPlanner();
+  if(v==="favorites"){const l=PLACES.filter(p=>favs.has(p.id));$("#favList").innerHTML=l.length?l.map(cardHTML).join(""):`<li class="empty">Дуртай газар хадгалаагүй байна. <a href="#places">Газрууд</a> хэсгээс ♡ дарж хадгалаарай.</li>`}
+  if(isPlace){renderDetail(h.slice(6)).then(done);return}
+  done();
+}
+window.addEventListener("hashchange",()=>route(false));
+
+(async()=>{
+  await initSupabase();
+  ratingMap=await db.allRatings();
+  fillSelects();updateFavCount();$("#stPlaces").textContent=PLACES.length;
+  $("#modeNote").textContent=sb?"Өгөгдөл: Supabase-тай холбогдсон.":"Өгөгдөл: энэ төхөөрөмжийн хөтөчид хадгалагдаж байна (Supabase тохируулаагүй).";
+  route(true);
+})();
+
+/* ===== GOOGLE НЭВТРЭХ ===== */
+{
+const box=document.getElementById("authBox");
+let user=null;
+try{user=JSON.parse(localStorage.getItem("dwm_user")||"null")}catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(msg){
+  if(user){
+    box.innerHTML=`<span>Сайн уу, <b>${esc(user.name)}</b></span><button id="outBtn">Гарах</button>`;
+    document.getElementById("outBtn").onclick=()=>{user=null;try{localStorage.removeItem("dwm_user")}catch(e){}
+      if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();render()};
+  }else{
+    const hasG=!!CONFIG.GOOGLE_CLIENT_ID,hasF=!!CONFIG.FACEBOOK_APP_ID;
+    box.innerHTML=`<button id="loginBtn" aria-expanded="false">Нэвтрэх / Бүртгүүлэх</button>
+<form id="loginForm" hidden style="display:none;gap:8px;align-items:center;flex-wrap:wrap">
+ <label>Нэр <input id="lgName" required maxlength="40" autocomplete="name" style="min-height:40px;padding:0 10px;border:2px solid var(--line);border-radius:12px;font:inherit"></label>
+ <label>Имэйл <input id="lgMail" type="email" required maxlength="80" autocomplete="email" style="min-height:40px;padding:0 10px;border:2px solid var(--line);border-radius:12px;font:inherit"></label>
+ <button type="submit">Орох</button>
+</form>
+<button id="inBtn">Google-ээр нэвтрэх</button><span id="gBtn"></span><button id="fbBtn">Facebook-ээр нэвтрэх</button>
+<span role="status" id="authMsg">${msg?esc(msg):""}</span>`;
+    const f=document.getElementById("loginForm"),lb=document.getElementById("loginBtn");
+    lb.onclick=()=>{const open=f.style.display==="none";f.style.display=open?"inline-flex":"none";f.hidden=!open;lb.setAttribute("aria-expanded",open);if(open)document.getElementById("lgName").focus()};
+    f.onsubmit=e=>{e.preventDefault();
+      user={name:document.getElementById("lgName").value.trim(),email:document.getElementById("lgMail").value.trim(),provider:"local"};
+      try{localStorage.setItem("dwm_user",JSON.stringify(user))}catch(e){}
+      render()};
+    document.getElementById("inBtn").onclick=start;
+    document.getElementById("fbBtn").onclick=startFb;
+  }
+}
+function onCred(r){
+  try{
+    const b=r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+    const d=JSON.parse(decodeURIComponent(escape(atob(b))));
+    user={name:d.name||d.email,email:d.email};
+    try{localStorage.setItem("dwm_user",JSON.stringify(user))}catch(e){}
+    render();
+  }catch(e){render("Нэвтрэхэд алдаа гарлаа. Дахин оролдоно уу.")}
+}
+function startFb(){
+  if(!CONFIG.FACEBOOK_APP_ID){render("Facebook нэвтрэлт хараахан тохируулаагүй байна.");return}
+  const login=()=>FB.login(r=>{
+    if(!r.authResponse){render("Нэвтрэх цуцлагдлаа.");return}
+    FB.api("/me",{fields:"name"},d=>{
+      if(!d||d.error){render("Нэвтрэхэд алдаа гарлаа. Дахин оролдоно уу.");return}
+      user={name:d.name,provider:"facebook"};
+      try{localStorage.setItem("dwm_user",JSON.stringify(user))}catch(e){}
+      render();
+    });
+  },{scope:"public_profile"});
+  if(window.FB)return login();
+  window.fbAsyncInit=()=>{FB.init({appId:CONFIG.FACEBOOK_APP_ID,cookie:true,xfbml:false,version:"v19.0"});login()};
+  const sc=document.createElement("script");
+  sc.src="https://connect.facebook.net/en_US/sdk.js";sc.async=true;
+  sc.onerror=()=>render("Facebook-тэй холбогдож чадсангүй. Интернэтээ шалгана уу.");
+  document.head.appendChild(sc);
+}
+function start(){
+  if(!CONFIG.GOOGLE_CLIENT_ID){render("Google нэвтрэлт хараахан тохируулаагүй байна.");return}
+  const go=()=>{
+    google.accounts.id.initialize({client_id:CONFIG.GOOGLE_CLIENT_ID,callback:onCred});
+    document.getElementById("inBtn").style.display="none";
+    google.accounts.id.renderButton(document.getElementById("gBtn"),{theme:"outline",size:"large",locale:"mn"});
+  };
+  if(window.google&&google.accounts)return go();
+  const sc=document.createElement("script");
+  sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=go;
+  sc.onerror=()=>render("Google-тэй холбогдож чадсангүй. Интернэтээ шалгана уу.");
+  document.head.appendChild(sc);
+}
+render();
+}
+}
+</script>
+</body>
+</html>
